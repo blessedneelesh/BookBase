@@ -17,6 +17,7 @@ namespace BookBase.Repository
         {
             services.AddScoped<IRepositoryContext,RepositoryContext>();
             services.AddScoped<IBookRepository, BookRepository>();
+            services.AddScoped<ICategoryRepository, CategoryRepository>();
 
             return services;
         }

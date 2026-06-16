@@ -13,6 +13,7 @@ namespace BookBase.Services
         public static IServiceCollection AddServices(this IServiceCollection services)
         {
             services.AddScoped<IBookService, BookService>();
+            services.AddScoped<ICategoryService, CategoryService>();
 
             return services;
         }
