@@ -1,4 +1,4 @@
-using BookBase.Common.Models;
+using BookBase.Repository.Models.Dto;
 using BookBase.Services.Abstractions;
 using Microsoft.AspNetCore.Mvc;
 
@@ -16,9 +16,10 @@ namespace BookBase.Controllers
         }
 
         [HttpGet(nameof(GetAllBooks))]
-        public ActionResult<IEnumerable<Book>> GetAllBooks()
+        public async Task<ActionResult<IEnumerable<BookDto>>> GetAllBooks()
         {
-            return Ok(_bookService.GetAllBooks());
+            var books = await _bookService.GetAllBooks();
+            return Ok(books);
         }
     }
 }
