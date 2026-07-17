@@ -15,6 +15,7 @@ namespace BookBase.Services
             services.AddScoped<IBookService, BookService>();
             services.AddScoped<ICategoryService, CategoryService>();
             services.AddScoped<IQuoteService, QuoteService>();
+            services.AddScoped<IQAPairService, QAPairService>();
 
             return services;
         }

@@ -19,18 +19,20 @@ namespace BookBase.Repository.Repositories
             using IDbConnection connection = _repositoryContext.GetDatabaseConnection();
 
             const string sql = @"
-                SELECT id,
+                SELECT q.id AS Id,
                        book_id AS BookId,
                        chapter_id AS ChapterId,
                        category_id AS CategoryId,
+                       c.name AS CategoryName,
                        content,
                        page_number AS PageNumber,
                        stars,
                        array_to_string(tags, ',') AS Tags,
                        insight,
                        deep_explanation AS DeepExplanation
-                FROM quote
-                WHERE book_id = @BookId";
+                FROM quote q
+                INNER JOIN category c ON q.category_id = c.id
+                WHERE q.book_id = @BookId";
 
             var quotes = await connection.QueryAsync<QuoteDto>(sql, new { BookId = bookId });
 

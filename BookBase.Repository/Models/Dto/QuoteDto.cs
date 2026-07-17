@@ -10,6 +10,8 @@ namespace BookBase.Repository.Models.Dto
 
         public int CategoryId { get; set; }
 
+        public string CategoryName { get; set; } = string.Empty;
+
         public string Content { get; set; } = string.Empty;
 
         //public decimal PageNumber { get; set; }
